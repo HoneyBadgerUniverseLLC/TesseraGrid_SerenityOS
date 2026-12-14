@@ -129,8 +129,8 @@ ErrorOr<int> serenity_main(Main::Arguments args)
     window->set_icon(icon.bitmap_for_size(16));
     window->set_title("TesseraGrid");
     window->resize(784, 326);
-    window->set_minimum_size(600, 250);
     auto root = window->set_main_widget<GUI::Widget>();
+    root->set_min_size(600, 250);
     root->set_fill_with_background_color(true);
     root->set_layout<GUI::VerticalBoxLayout>(GUI::Margins { 4 }, 3);
     auto& bar = root->add<GUI::Widget>();
