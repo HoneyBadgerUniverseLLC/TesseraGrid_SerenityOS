@@ -51,6 +51,10 @@ Nonzero cells become live when converting a multistate model.
 | G / L | Toggle grid / change board colors |
 | F1 | Show controls |
 
+In Wireworld, Random creates twelve separate circuits with moving pulses.
+Watch the blue heads and red tails travel around the wires. The occupied
+cell count stays constant as the signal moves.
+
 Patterns stay selected for repeated placement. Stamps clip at the edge.
 Speed offers seven timer intervals from 10 to 1,000 ms. Actual timing
 depends on the machine. The status bar counts all nonzero cells.

@@ -134,16 +134,55 @@ void tg_step(TG* g)
     g->population = pop;
     ++g->generation;
 }
+
+static unsigned random_byte(unsigned long* seed)
+{
+    *seed = (1664525UL * *seed + 1013904223UL) & 0xffffffffUL;
+    return (unsigned)(*seed >> 24);
+}
+
+// Keep loops separated even across wrapping edges. Cutting the corners
+// leaves exactly two neighbors per wire cell, so pulses keep circulating.
+static void random_circuits(TG* g, unsigned long seed)
+{
+    for (int row = 0; row < TG_H; row += 16) {
+        for (int col = 0; col < TG_W; col += 16) {
+            int w = 6 + random_byte(&seed) % 9;
+            int h = 6 + random_byte(&seed) % 9;
+            int left = col + 1 + random_byte(&seed) % (15 - w);
+            int top = row + 1 + random_byte(&seed) % (15 - h);
+            int right = left + w - 1;
+            int bottom = top + h - 1;
+            for (int x = left + 1; x < right; ++x) {
+                tg_set(g, x, top, 1);
+                tg_set(g, x, bottom, 1);
+            }
+            for (int y = top + 1; y < bottom; ++y) {
+                tg_set(g, left, y, 1);
+                tg_set(g, right, y, 1);
+            }
+            int head = left + 2 + random_byte(&seed) % (w - 4);
+            int side = random_byte(&seed) & 1 ? top : bottom;
+            int direction = random_byte(&seed) & 1 ? 1 : -1;
+            tg_set(g, head, side, 2);
+            tg_set(g, head - direction, side, 3);
+        }
+    }
+}
+
 void tg_random(TG* g, unsigned long seed)
 {
     int x, y;
     tg_clear(g);
+    if (g->mode == TG_WIRE) {
+        random_circuits(g, seed);
+        return;
+    }
     if (!seed)
         seed = 1;
     for (y = 0; y < TG_H; y++)
         for (x = 0; x < TG_W; x++) {
-            seed = (1664525UL * seed + 1013904223UL) & 0xffffffffUL;
-            if ((seed >> 24) < 64)
+            if (random_byte(&seed) < 64)
                 tg_set(g, x, y, 1);
         }
 }
