@@ -8,6 +8,21 @@ This experimental port lives alongside SerenityOS Game of Life. It reuses
 the MIT-licensed simulation engine from [TesseraGrid Pocket](https://github.com/HoneyBadgerUniverseLLC/TesseraGrid_HP620LX)
 and adds rules, editing, history, snapshots and exports.
 
+![Wireworld with twelve independent circuits at generation six](docs/screenshots/wireworld.png)
+
+In Wireworld, the blue head and red tail travel around each circuit.
+The number of occupied cells stays constant.
+
+## On the SerenityOS desktop
+
+![TesseraGrid’s Model menu open on the SerenityOS desktop](docs/screenshots/models.png)
+
+The Model menu offers ten presets and a custom rule editor. Here’s
+Brian’s Brain six generations after pressing Random and Run. Green cells
+are firing and blue cells are recovering.
+
+![Brian’s Brain with firing and recovering cells](docs/screenshots/brain.png)
+
 ## First experiment
 
 1. Open Games → TesseraGrid. Press Space to run the glider, then Space to pause.
